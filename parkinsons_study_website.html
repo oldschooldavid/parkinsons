@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkinson's Disease Study Guide</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6f665c;
+      --border: #ddd7cf;
+      --accent: #6b4eff;
+      --accent-2: #0f766e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8f6f1 0%, #f1ede6 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #201a33 0%, #3a2a78 55%, #5b4eff 100%);
+      color: white;
+      padding: 40px 32px;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 850px;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      line-height: 1.2;
+    }
+
+    .section-title {
+      margin: 34px 0 14px;
+      font-size: 1.6rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    ul, ol {
+      padding-left: 1.2rem;
+      margin: 0.6rem 0 0;
+    }
+
+    li + li { margin-top: 0.38rem; }
+
+    .highlight {
+      border-left: 6px solid var(--accent);
+      background: #f4f1ff;
+    }
+
+    .warning {
+      border-left: 6px solid var(--warn);
+      background: #fff7ed;
+    }
+
+    .danger {
+      border-left: 6px solid var(--danger);
+      background: #fef2f2;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      background: #ece8ff;
+      color: #4630b8;
+    }
+
+    .drug-card h3 {
+      margin-bottom: 6px;
+    }
+
+    .drug-meta {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .quick-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      margin-top: 8px;
+    }
+
+    .quick-table th,
+    .quick-table td {
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .quick-table th {
+      background: #f3efe8;
+    }
+
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero { padding: 28px 20px; }
+      .card { padding: 18px; }
+      .container { width: min(100% - 20px, 1200px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Parkinson's Disease Study Guide</h1>
+      <p>
+        A clean nursing-style review of Parkinson’s disease, neurotransmitter imbalance, major symptoms,
+        and high-yield medication classes with side effects, contraindications, nursing assessments, and patient teaching.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Too little dopamine</span>
+        <span class="pill">Relative excess acetylcholine</span>
+        <span class="pill">Movement disorder</span>
+        <span class="pill">Give meds on time</span>
+        <span class="pill">Watch falls + hallucinations</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Overview</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>What is Parkinson's disease?</h3>
+        <p>
+          Parkinson’s disease is a progressive neurodegenerative disorder that primarily affects movement.
+          It often begins gradually with a subtle resting tremor and can progress to rigidity, bradykinesia,
+          postural instability, speech changes, and non-motor symptoms.
+        </p>
+      </div>
+      <div class="card highlight">
+        <h3>Big picture</h3>
+        <p><strong>Parkinson’s disease = too little dopamine in the basal ganglia.</strong></p>
+        <p>
+          As dopamine falls, acetylcholine becomes relatively overactive. That dopamine/ACh imbalance helps explain
+          tremor, rigidity, and impaired movement control.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Neurotransmitters</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="tag">Dopamine</div>
+        <ul>
+          <li><strong>Motor control:</strong> smooth, coordinated movement</li>
+          <li><strong>Movement initiation:</strong> helps start voluntary movement</li>
+          <li><strong>Reward and motivation:</strong> part of the brain’s reward system</li>
+        </ul>
+        <p class="muted">Low dopamine leads to tremor, rigidity, bradykinesia, and postural instability.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Acetylcholine</div>
+        <ul>
+          <li>Relative excess contributes to <strong>resting tremor</strong></li>
+          <li>Can worsen <strong>muscle rigidity</strong></li>
+          <li>Also affects <strong>memory and learning</strong></li>
+        </ul>
+        <p class="muted">This is why anticholinergics can help some patients, especially for tremor.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Main Symptoms</h2>
+    <div class="card">
+      <div class="grid three">
+        <div><strong>Resting tremor</strong><br><span class="muted">Often begins in the hands</span></div>
+        <div><strong>Bradykinesia</strong><br><span class="muted">Slowness of movement</span></div>
+        <div><strong>Rigidity</strong><br><span class="muted">Muscle stiffness</span></div>
+        <div><strong>Postural instability</strong><br><span class="muted">Balance and fall risk</span></div>
+        <div><strong>Speech/writing changes</strong><br><span class="muted">Soft voice, micrographia</span></div>
+        <div><strong>Non-motor symptoms</strong><br><span class="muted">Depression, sleep issues, cognitive changes</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Treatment Strategy</h2>
+    <div class="card highlight">
+      <ol>
+        <li><strong>Replace dopamine</strong> → levodopa</li>
+        <li><strong>Act like dopamine</strong> → dopamine agonists</li>
+        <li><strong>Stop dopamine breakdown</strong> → MAO-B inhibitors</li>
+        <li><strong>Help levodopa last longer</strong> → COMT inhibitors</li>
+        <li><strong>Lower acetylcholine</strong> → anticholinergics</li>
+      </ol>
+    </div>
+
+    <h2 class="section-title">First-line Drug</h2>
+    <div class="card drug-card">
+      <div class="tag">Gold Standard</div>
+      <h3>Carbidopa/Levodopa</h3>
+      <p class="drug-meta"><strong>Brand:</strong> Sinemet, Rytary, Dhivy; intestinal gel: Duopa<br><strong>Class:</strong> dopamine precursor + peripheral dopa decarboxylase inhibitor</p>
+      <ul>
+        <li><strong>Why used:</strong> best overall symptom control; especially helpful for bradykinesia and rigidity</li>
+        <li><strong>Mechanism:</strong> levodopa becomes dopamine in the brain; carbidopa prevents premature breakdown in the body</li>
+        <li><strong>Common side effects:</strong> nausea, vomiting, dizziness, orthostatic hypotension, dyskinesias, confusion, dark urine/sweat, drowsiness</li>
+        <li><strong>Serious adverse effects:</strong> hallucinations, psychosis, severe dyskinesias, sudden sleep attacks, arrhythmias, severe orthostatic hypotension</li>
+        <li><strong>Avoid:</strong> narrow-angle glaucoma, melanoma history or undiagnosed skin lesions, nonselective MAO inhibitors, severe psychosis</li>
+        <li><strong>When to hold:</strong> severe hallucinations, symptomatic hypotension, unsafe dyskinesias, severe vomiting or inability to swallow safely</li>
+        <li><strong>Assess before giving:</strong> mobility, gait, swallowing, ADLs, mental status, sitting/standing BP, fall risk, “off” periods</li>
+        <li><strong>Monitor:</strong> BP/orthostatics, nutrition/weight, skin changes, renal or liver status if indicated</li>
+        <li><strong>Teach:</strong> take on time, do not stop abruptly, rise slowly, protein can reduce absorption, report involuntary movements</li>
+      </ul>
+      <p><strong>Memory trick:</strong> <em>Levo-DOPA = lets you DOPE up dopamine.</em></p>
+    </div>
+
+    <h2 class="section-title">Commonly Used Drug Classes</h2>
+    <div class="grid two">
+      <div class="card drug-card">
+        <div class="tag">Dopamine Agonists</div>
+        <h3>Pramipexole, Ropinirole, Rotigotine, Apomorphine</h3>
+        <ul>
+          <li><strong>Why used:</strong> early disease or add-on therapy to reduce “off” episodes</li>
+          <li><strong>Mechanism:</strong> directly stimulate dopamine receptors</li>
+          <li><strong>Common side effects:</strong> nausea, dizziness, orthostatic hypotension, edema, constipation, drowsiness</li>
+          <li><strong>Serious adverse effects:</strong> hallucinations, confusion, sudden sleep attacks, impulse control disorders, psychosis</li>
+          <li><strong>Use cautiously:</strong> older adults, psychosis, severe confusion, compulsive behavior history</li>
+          <li><strong>Hold for:</strong> severe confusion, new hallucinations, symptomatic hypotension, dangerous impulsive behaviors</li>
+          <li><strong>Teaching:</strong> risk for sudden sleep while driving, report gambling/shopping/hypersexual urges, rotate patch sites if using rotigotine</li>
+        </ul>
+      </div>
+
+      <div class="card drug-card">
+        <div class="tag">MAO-B Inhibitors</div>
+        <h3>Selegiline, Rasagiline, Safinamide</h3>
+        <ul>
+          <li><strong>Why used:</strong> mild early symptoms or added to levodopa for wearing-off</li>
+          <li><strong>Mechanism:</strong> block dopamine breakdown in the brain</li>
+          <li><strong>Common side effects:</strong> headache, nausea, dizziness, insomnia, dry mouth</li>
+          <li><strong>Serious adverse effects:</strong> hypertension, hallucinations, serotonin syndrome with interacting drugs</li>
+          <li><strong>Use cautiously:</strong> SSRIs, SNRIs, TCAs, tramadol, meperidine, linezolid, serotonergic drugs</li>
+          <li><strong>Hold for:</strong> severe hypertension, serotonin syndrome, worsening hallucinations</li>
+          <li><strong>Teaching:</strong> interaction risk is high; report fever, agitation, severe headache; selegiline may be best in the morning</li>
+        </ul>
+      </div>
+
+      <div class="card drug-card">
+        <div class="tag">COMT Inhibitors</div>
+        <h3>Entacapone, Tolcapone, Opicapone</h3>
+        <ul>
+          <li><strong>Why used:</strong> add-on therapy for levodopa wearing-off</li>
+          <li><strong>Mechanism:</strong> prevent levodopa breakdown so it lasts longer</li>
+          <li><strong>Common side effects:</strong> diarrhea, nausea, orange/brown urine, dizziness, worsening dyskinesias</li>
+          <li><strong>Serious adverse effects:</strong> hepatotoxicity with tolcapone, severe diarrhea, hypotension, hallucinations</li>
+          <li><strong>Avoid/caution:</strong> liver disease, psychosis, severe dyskinesias</li>
+          <li><strong>Hold for:</strong> dehydration from diarrhea, worsening hallucinations, worsening dyskinesias, jaundice or RUQ pain</li>
+          <li><strong>Monitor:</strong> LFTs for tolcapone, hydration, bowel pattern, BP</li>
+        </ul>
+      </div>
+
+      <div class="card drug-card warning">
+        <div class="tag">Anticholinergics</div>
+        <h3>Benztropine, Trihexyphenidyl</h3>
+        <ul>
+          <li><strong>Why used:</strong> best for tremor and rigidity, less useful for bradykinesia</li>
+          <li><strong>Mechanism:</strong> reduce acetylcholine activity to rebalance dopamine/ACh</li>
+          <li><strong>Common side effects:</strong> dry mouth, blurred vision, constipation, urinary retention, tachycardia, drowsiness</li>
+          <li><strong>Serious adverse effects:</strong> confusion, hallucinations, ileus, severe urinary retention, heat intolerance</li>
+          <li><strong>Avoid:</strong> older adults, dementia, glaucoma, BPH, urinary retention, GI obstruction</li>
+          <li><strong>Hold for:</strong> delirium, urinary retention, ileus concern, overheating, tachyarrhythmia</li>
+          <li><strong>Teaching:</strong> can cause dry mouth, blurry vision, constipation; avoid overheating; increase fluids/fiber if allowed</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">Rescue / Emergency-Type Drug</h2>
+    <div class="card danger">
+      <h3>Apomorphine (Apokyn)</h3>
+      <p><strong>Class:</strong> dopamine agonist</p>
+      <p><strong>Why used:</strong> rescue for sudden “off” episodes and freezing/immobility.</p>
+      <p><strong>High-yield point:</strong> think rescue medication, not the usual first everyday maintenance drug.</p>
+    </div>
+
+    <h2 class="section-title">Use Extra Caution With</h2>
+    <div class="card warning">
+      <ul>
+        <li>Anticholinergics in older adults, dementia, glaucoma, urinary retention</li>
+        <li>Dopamine agonists in patients with hallucinations, sleep attacks, impulsive behavior</li>
+        <li>Tolcapone because of liver toxicity</li>
+        <li>MAO-B inhibitors with antidepressants or other serotonergic drugs</li>
+        <li>Levodopa in severe dyskinesias or psychosis</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">High-Yield NCLEX / Professor Points</h2>
+    <div class="card highlight">
+      <ol>
+        <li>Carbidopa/levodopa is the <strong>gold standard</strong>.</li>
+        <li>Give Parkinson’s meds <strong>on time</strong>; late doses can sharply worsen symptoms.</li>
+        <li>Watch for <strong>orthostatic hypotension and falls</strong>.</li>
+        <li>Hallucinations and confusion matter, especially in older adults.</li>
+        <li>Protein can reduce levodopa absorption.</li>
+        <li>Anticholinergics are hard on the elderly.</li>
+        <li>Dopamine agonists can cause sleep attacks and impulse control disorders.</li>
+        <li>COMT inhibitors extend levodopa; <strong>tolcapone = liver warning</strong>.</li>
+        <li>MAO-B inhibitors are famous for <strong>interaction questions</strong>.</li>
+        <li>Do not stop Parkinson’s meds abruptly without provider guidance.</li>
+      </ol>
+    </div>
+
+    <h2 class="section-title">Study-Friendly Grouping</h2>
+    <div class="card">
+      <table class="quick-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Drugs</th>
+            <th>Main Idea</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>First-line</strong></td>
+            <td>Carbidopa/levodopa</td>
+            <td>Best overall symptom control</td>
+          </tr>
+          <tr>
+            <td><strong>Commonly used</strong></td>
+            <td>Pramipexole, ropinirole, rotigotine, selegiline, rasagiline, entacapone, benztropine, trihexyphenidyl</td>
+            <td>Add-on or early therapy depending on symptoms</td>
+          </tr>
+          <tr>
+            <td><strong>Rescue</strong></td>
+            <td>Apomorphine</td>
+            <td>Sudden “off” episodes</td>
+          </tr>
+          <tr>
+            <td><strong>Use cautiously</strong></td>
+            <td>Tolcapone, anticholinergics in elderly, dopamine agonists in confusion, MAO-B inhibitors with interacting antidepressants</td>
+            <td>Higher safety concern</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footer">Created as a single-file HTML study website for offline viewing in any browser.</p>
+  </div>
+</body>
+</html>
